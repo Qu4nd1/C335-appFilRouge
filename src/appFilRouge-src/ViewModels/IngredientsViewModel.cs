@@ -34,6 +34,7 @@ namespace appFilRouge.ViewModels
                 Ingredients.Add(ingredient);
             }
         }
+        
 
         [RelayCommand]
         private Task AddAsync() => Shell.Current.GoToAsync("NewIngredient");
@@ -67,9 +68,10 @@ namespace appFilRouge.ViewModels
         [RelayCommand]
         private async Task EditAsync(Ingredient ingredient)
         {
-            //Shell.Current.GoToAsync("EditIngredient");
-            await Shell.Current.DisplayAlert("Edit", $"You are going to edit the ingredient: {ingredient.Name}", "OK");
-            return;
+            await Shell.Current.GoToAsync("NewIngredient", new ShellNavigationQueryParameters
+            {
+                { "item", ingredient }
+            });
         }
     }
 }

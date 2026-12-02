@@ -9,4 +9,5 @@ public partial class NewIngredient : ContentPage
 		InitializeComponent();
         BindingContext = vm;
     }
+
 }

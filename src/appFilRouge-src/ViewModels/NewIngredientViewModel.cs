@@ -6,15 +6,29 @@ using appFilRouge.Services;
 
 namespace appFilRouge.ViewModels
 {
-    public partial class NewIngredientViewModel : ObservableObject
+    public partial class NewIngredientViewModel : ObservableObject, IQueryAttributable
     {
         private readonly IDataService _data;
 
         [ObservableProperty] private string name = string.Empty;
         [ObservableProperty] private string calories = string.Empty;
         [ObservableProperty] private string proteins = string.Empty;
+        private Ingredient? _editing; // null = creating, not null = editing
+        [ObservableProperty] private string pageTitle;
 
         public NewIngredientViewModel(IDataService data) => _data = data;
+
+        private void ApplyPageVersion()
+        {
+            if (_editing is null)
+            {
+                pageTitle = "New Ingredient";
+            }
+            else
+            {
+                pageTitle = "Edit Ingredient";
+            }
+        }
 
         [RelayCommand]
         private async Task SaveAsync()
@@ -43,14 +57,36 @@ namespace appFilRouge.ViewModels
                 return;
             }
 
-            // 4. build the Ingredient, save it;
-            var ingredient = new Ingredient { Name = cleanName, CaloriesPer100g = kcal, ProteinsPer100g = protein };
-            await _data.SaveIngredientAsync(ingredient);
+            // 4. build the Ingredient, save it
+            if (_editing is null)
+            {
+                var ingredient = new Ingredient { Name = cleanName, CaloriesPer100g = kcal, ProteinsPer100g = protein };
+                await _data.SaveIngredientAsync(ingredient);
+            }
+            else
+            {
+                _editing.Name = cleanName;
+                _editing.CaloriesPer100g = kcal;
+                _editing.ProteinsPer100g = protein;
+                await _data.SaveIngredientAsync(_editing);
+            }
 
             await Shell.Current.GoToAsync("..");
         }
 
         [RelayCommand]
         private Task CancelAsync() => Shell.Current.GoToAsync("..");
+
+        public void ApplyQueryAttributes(IDictionary<string, object> query)
+        {
+            ApplyPageVersion();
+            if (query.TryGetValue("item", out var value) && value is Ingredient ingredient)
+            {
+                _editing = ingredient;
+                Name = ingredient.Name;
+                Calories = Convert.ToString(ingredient.CaloriesPer100g, CultureInfo.InvariantCulture);
+                Proteins = Convert.ToString(ingredient.ProteinsPer100g, CultureInfo.InvariantCulture);
+            }
+        }
     }
 }
