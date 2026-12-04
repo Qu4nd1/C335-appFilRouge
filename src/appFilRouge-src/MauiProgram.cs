@@ -23,7 +23,6 @@ namespace appFilRouge
             builder.Services.AddTransient<NewIngredientViewModel>();
             builder.Services.AddTransient<NewIngredient>();
 
-            builder.Services.AddTransient<IngredientsViewModel>();
             builder.Services.AddTransient<MainPage>();
             System.Diagnostics.Debug.WriteLine("BOUM" + FileSystem.AppDataDirectory);
 #if DEBUG

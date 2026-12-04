@@ -1,3 +1,9 @@
+##### 11/11/2026
+
+&#x09;- Started the creation of the pages (static) from the storyboard
+
+
+
 ##### 13/11/2026
 
 &#x09;- Finished the creation of every page (.xaml \& .xaml.css)
@@ -23,4 +29,30 @@
 &#x09;- Built the new ingredient form with MVVM (CommunityToolkit) and input validation.
 
 &#x09;- Built the ingredients list: ViewModel, search filter, CollectionView, color badges via a converter.
+
+
+
+##### 27/11/2026
+
+&#x20;       - Added swipe actions (Edit / Delete) on each row of the ingredients list, with edit.png and delete.png icons.
+
+&#x20;       - Implemented the delete feature: confirmation alert, then a refusal message listing the meals if the ingredient is used in one.
+
+&#x20;       - Wired the Edit and Delete swipe buttons to commands in IngredientsViewModel. Edit only showed a placeholder alert at this point.
+
+&#x20;       - Removed the unused DeleteIngredient page.
+
+
+
+##### 02/12/2026
+
+&#x20;       - Reused the NewIngredient page for editing: Edit now navigates to it and passes the selected ingredient (IQueryAttributable).
+
+&#x20;       - The form fills in with the ingredient's values, and Save updates the existing ingredient instead of creating a new one.
+
+&#x20;       - Made the page title dynamic ("New Ingredient" / "Edit Ingredient").
+
+&#x20;       - Changed Ingredient to use observable properties so the list refreshes after an edit, and made Initials safe for short or empty names.
+
+&#x09;- 
 

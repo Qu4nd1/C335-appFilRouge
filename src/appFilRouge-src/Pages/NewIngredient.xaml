@@ -2,15 +2,14 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="{Binding PageTitle}"
     x:Class="appFilRouge.NewIngredient"
     BackgroundColor="#FBFAF6">
 
     <ScrollView>
         <VerticalStackLayout Padding="24,28" Spacing="18">
             <VerticalStackLayout Spacing="4">
-                <Label Text="NEW ELEMENT" FontSize="11" FontAttributes="Bold" TextColor="#668071" CharacterSpacing="1.5" />
-                <Label Text="Add an ingredient" FontSize="29" FontAttributes="Bold" TextColor="#183D33" />
+                <Label x:Name="PageTitle" Text="NEW ELEMENT" FontSize="11" FontAttributes="Bold" TextColor="#668071" CharacterSpacing="1.5" />
+                <Label x:Name="PageObjective" Text="Add an ingredient" FontSize="29" FontAttributes="Bold" TextColor="#183D33" />
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="7">
@@ -19,7 +18,7 @@
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="12" />
                     </Border.StrokeShape>
-                    <Entry Text="{Binding Name}" Placeholder="Ex: Avocado" MaxLength="50" TextColor="#183D33" />
+                    <Entry x:Name="NameEntry" Placeholder="Ex: Avocado" MaxLength="50" TextColor="#183D33" />
                 </Border>
             </VerticalStackLayout>
 
@@ -30,7 +29,7 @@
                         <RoundRectangle CornerRadius="12" />
                     </Border.StrokeShape>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Entry Text="{Binding Calories}" Placeholder="Ex: 160" Keyboard="Numeric" TextColor="#183D33" />
+                        <Entry x:Name="CaloriesEntry" Placeholder="Ex: 160" Keyboard="Numeric" TextColor="#183D33" />
                         <Label Grid.Column="1" Text="kcal" VerticalOptions="Center" TextColor="#78827D" />
                     </Grid>
                 </Border>
@@ -43,7 +42,7 @@
                         <RoundRectangle CornerRadius="12" />
                     </Border.StrokeShape>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Entry Text="{Binding Proteins}" Placeholder="Ex: 2" Keyboard="Numeric" TextColor="#183D33" />
+                        <Entry x:Name="ProteinsEntry" Placeholder="Ex: 2" Keyboard="Numeric" TextColor="#183D33" />
                         <Label Grid.Column="1" Text="g" VerticalOptions="Center" TextColor="#78827D" />
                     </Grid>
                 </Border>
@@ -52,9 +51,9 @@
             <!-- A intégrer logique métier pour affichage du message si valeurs pas ok ou bizarre-->
             <!--<Label Text="✓  Les valeurs saisies sont valides." Padding="14"
                    BackgroundColor="#EEF4D7" TextColor="#315246" FontSize="12" /> -->
-            <Button Text="Save the ingredient" Command="{Binding SaveCommand}" Padding="16" CornerRadius="12"
+            <Button Text="Save the ingredient" Clicked="OnSaveClicked"  Padding="16" CornerRadius="12"
                     BackgroundColor="#19483B" TextColor="#FFFFFF" FontAttributes="Bold" />
-            <Button Text="Cancel" Command="{Binding CancelCommand}" BackgroundColor="Transparent" TextColor="#668071" />
+            <Button Text="Cancel" Clicked="OnCancelClicked"  BackgroundColor="Transparent" TextColor="#668071" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

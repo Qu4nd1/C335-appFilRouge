@@ -2,19 +2,16 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:vm="clr-namespace:appFilRouge.ViewModels"
     xmlns:models="clr-namespace:appFilRouge.Models"
     xmlns:conv="clr-namespace:appFilRouge.Converters"
     x:Class="appFilRouge.MainPage"
-    x:Name="Page"
-    x:DataType="vm:IngredientsViewModel"
     BackgroundColor="#FBFAF6">
     
     <ContentPage.Resources>
         <conv:NameToColorConverter x:Key="NameToColor" />
     </ContentPage.Resources>
     
-    <Grid RowDefinitions="*,Auto">
+    <Grid RowDefinitions="*">
         <ScrollView>
             <VerticalStackLayout Padding="24,28" Spacing="18">
                 <Grid ColumnDefinitions="*,Auto">
@@ -22,23 +19,23 @@
                         <Label Text="MY LIBRARY" FontSize="11" FontAttributes="Bold" TextColor="#668071" CharacterSpacing="1.5" />
                         <Label Text="Ingredients" FontSize="30" FontAttributes="Bold" TextColor="#183D33" />
                     </VerticalStackLayout>
-                    <Button x:Name="AddButton" Command="{Binding AddCommand}" Grid.Column="1" Text="+" FontSize="24" WidthRequest="48" HeightRequest="48"
+                    <Button Clicked="AddButtonClicked" Grid.Column="1" Text="+" FontSize="24" WidthRequest="48" HeightRequest="48"
                             CornerRadius="24" BackgroundColor="#DDECAA" TextColor="#183D33" HorizontalOptions="Center" VerticalOptions="Center"/>
                 </Grid>
 
-                <SearchBar x:Name="MainSearchBar" Text="{Binding SearchText}"  Placeholder="Search an ingredient" BackgroundColor="#FFFFFF"
+                <SearchBar x:Name="MainSearchBar" TextChanged="OnTextChanged"  Placeholder="Search an ingredient" BackgroundColor="#FFFFFF"
                            TextColor="#183D33" PlaceholderColor="#89908C" />
 
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="MY INGREDIENTS" FontSize="11" FontAttributes="Bold" TextColor="#668071" />
-                    <Label Grid.Column="1" Text="{Binding Ingredients.Count}" FontSize="11" FontAttributes="Bold" TextColor="#183D33" />
+                    <Label Grid.Column="1" x:Name="CountLabel" FontSize="11" FontAttributes="Bold" TextColor="#183D33" />
                 </Grid>
 
                 <Border Padding="16" BackgroundColor="#FFFFFF" Stroke="#E7E5DE" StrokeThickness="1">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="16" />
                     </Border.StrokeShape>
-                    <CollectionView ItemsSource="{Binding Ingredients}">
+                    <CollectionView x:Name="IngredientsList">
                         <CollectionView.ItemTemplate>
                             <DataTemplate x:DataType="models:Ingredient">
                                 <SwipeView>
@@ -60,7 +57,7 @@
                                                     </VerticalStackLayout>
                                                     <Grid.GestureRecognizers>
                                                         <TapGestureRecognizer
-                                                            Command="{Binding BindingContext.EditCommand, Source={x:Reference Page}, x:DataType=ContentPage}"
+                                                            Tapped="OnEditTapped"
                                                             CommandParameter="{Binding .}" />
                                                     </Grid.GestureRecognizers>
                                                 </Grid>
@@ -82,7 +79,7 @@
                                                     </VerticalStackLayout>
                                                     <Grid.GestureRecognizers>
                                                         <TapGestureRecognizer
-                                                            Command="{Binding BindingContext.DeleteCommand, Source={x:Reference Page}, x:DataType=ContentPage}"
+                                                            Tapped="OnDeleteTapped"
                                                             CommandParameter="{Binding .}" />
                                                     </Grid.GestureRecognizers>
                                                 </Grid>
