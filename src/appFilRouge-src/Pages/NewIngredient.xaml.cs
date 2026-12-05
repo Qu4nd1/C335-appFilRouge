@@ -13,6 +13,7 @@ public partial class NewIngredient : ContentPage, IQueryAttributable
 	{
 		InitializeComponent();
         _data = data;
+        ApplyPageVersion();
     }
     private async void OnCancelClicked(object sender, EventArgs e) => await Shell.Current.GoToAsync("..");
     private async void OnSaveClicked(object sender, EventArgs e)
@@ -66,13 +67,15 @@ public partial class NewIngredient : ContentPage, IQueryAttributable
     {
         if (_editing is null)
         {
-            PageTitle.Text = "NEW ELEMENT";
-            PageObjective.Text = "Add an ingredient";
+            Title = "New Ingredient";
+            HeaderLabel.Text = "NEW ELEMENT";
+            SubtitleLabel.Text = "Add an ingredient";
         }
         else
         {
-            PageTitle.Text = "EDIT ELEMENT"; 
-            PageObjective.Text = "Edit the ingredient";
+            Title = "Edit Ingredient";
+            HeaderLabel.Text = "EDIT ELEMENT"; 
+            SubtitleLabel.Text = "Edit the ingredient";
 
         }
     }
