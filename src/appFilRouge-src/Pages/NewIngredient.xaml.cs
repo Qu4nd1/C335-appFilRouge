@@ -7,6 +7,10 @@ namespace appFilRouge;
 public partial class NewIngredient : ContentPage, IQueryAttributable
 {
     private readonly IDataService _data;
+    private string? _savedName;
+    private string? _savedCalories;
+    private string? _savedProteins;
+    private bool _wasCleared;
     
     private Ingredient? _editing; // null = creating, not null = editing
     public NewIngredient(IDataService data)
@@ -93,4 +97,61 @@ public partial class NewIngredient : ContentPage, IQueryAttributable
         ApplyPageVersion();
     }
 
+    private void ClearForm()
+    {
+        _savedName = NameEntry.Text;
+        NameEntry.Text = "";
+
+        _savedCalories = CaloriesEntry.Text;
+        CaloriesEntry.Text = "";
+
+        _savedProteins = ProteinsEntry.Text;
+        ProteinsEntry.Text = "";
+
+        _wasCleared = true;
+    }
+
+    private void FillForm()
+    {
+        NameEntry.Text = _savedName;
+        CaloriesEntry.Text = _savedCalories;
+        ProteinsEntry.Text = _savedProteins;
+
+        _wasCleared = false;
+    }
+
+    private void OnShakeDetected(object? sender, EventArgs e)
+    {
+        // Les évènements capteur arrivent sur un thread secondaire :
+        // toute mise à jour de l'UI doit repasser par le thread principal !
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            if (_wasCleared) { FillForm(); }
+            else { ClearForm(); }
+        });
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (!Accelerometer.Default.IsSupported) return;
+
+        Accelerometer.Default.ShakeDetected += OnShakeDetected;
+
+        if (!Accelerometer.Default.IsMonitoring)
+            Accelerometer.Default.Start(SensorSpeed.Game);
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        if (Accelerometer.Default.IsMonitoring)
+        {
+            Accelerometer.Default.Stop();
+        }
+
+        Accelerometer.Default.ShakeDetected -= OnShakeDetected;
+    }
 }

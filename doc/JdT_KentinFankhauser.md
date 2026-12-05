@@ -54,5 +54,23 @@
 
 &#x20;       - Changed Ingredient to use observable properties so the list refreshes after an edit, and made Initials safe for short or empty names.
 
-&#x09;- 
+##### 04/12/2026
+
+&#x20;        - Started moving the ViewModel logic into the pages' code-behind.
+
+&#x20;        - MainPage: replaced bindings and commands with x:Name and event handlers (add button, search bar, edit/delete swipe items). Moved loading, the search filter, the ingredient count and the delete logic into MainPage.xaml.cs, then removed IngredientsViewModel.
+
+&#x20;        - NewIngredient: replaced bindings with x:Name and Clicked handlers. Moved the save and validation logic into OnSaveClicked, reading the Entry fields with null safety.
+
+&#x20;        - Implemented IQueryAttributable on the NewIngredient page for edit mode.
+
+##### 05/12/2026
+
+&#x20;        - Finished the refactor: removed NewIngredientViewModel and its registration in MauiProgram.
+
+&#x20;        - Fixed the page header not switching to edit mode. The title and header labels now update once the ingredient is loaded.
+
+&#x20;        - Added a global.json to pin the .NET SDK version, because Visual Studio 2026 at home and Visual Studio 2022 at school were using different versions.
+
+&#x20;        - Fixed the Git repository after a PC crash and corrected the author email on my last commits.
 
