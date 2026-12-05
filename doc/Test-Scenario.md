@@ -1,0 +1,5 @@
+| N° | Mode | Champ testé | Étapes | Données saisies | Résultat attendu |
+|---|---|---|---|---|---|
+| T1 | Ajout | Nom | Appuyer sur « + », remplir les champs, appuyer sur « Save the ingredient » | Nom : `A` · Calories : `160` · Protéines : `2` | Alerte « Invalid input » : *Name must have at least 2 characters.* L'ingrédient n'est pas créé et on reste sur la page. |
+| T2 | Ajout | Calories | Appuyer sur « + », remplir les champs, appuyer sur « Save the ingredient » | Nom : `Avocat` · Calories : `abc` · Protéines : `2` | Alerte « Invalid input » sur le format du nombre. L'ingrédient n'est pas créé et on reste sur la page. |
+| T3 | Ajout | Protéines | Appuyer sur « + », remplir les champs, appuyer sur « Save the ingredient » | Nom : `Avocat` · Calories : `160` · Protéines : `-5` | Alerte « Invalid input » : *Calories and Proteins cannot be negative !* L'ingrédient n'est pas créé et on reste sur la page. |
