@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Author      : Kentin Fankhauser
+    Date        : 13.11.2026
+    Description : Form to create or edit an ingredient (name, calories and proteins per 100 g)
+-->
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -8,12 +13,14 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="24,28" Spacing="18">
+            <!-- Header texts are set in the code-behind (ApplyPageVersion): they change in edit mode -->
             <VerticalStackLayout Spacing="4">
                 <Label x:Name="HeaderLabel" FontSize="11" FontAttributes="Bold" TextColor="#668071" CharacterSpacing="1.5" />
                 <Label x:Name="SubtitleLabel" FontSize="29" FontAttributes="Bold" TextColor="#183D33" />
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="7">
+                <!-- Input fields, read and validated in OnSaveClicked -->
                 <Label Text="Name of the ingredient" FontAttributes="Bold" TextColor="#315246" />
                 <Border Padding="14,6" BackgroundColor="#FFFFFF" Stroke="#D9DDD6">
                     <Border.StrokeShape>
@@ -52,6 +59,7 @@
             <!-- A intégrer logique métier pour affichage du message si valeurs pas ok ou bizarre-->
             <!--<Label Text="✓  Les valeurs saisies sont valides." Padding="14"
                    BackgroundColor="#EEF4D7" TextColor="#315246" FontSize="12" /> -->
+            <!-- Save creates or updates the ingredient, Cancel goes back without saving -->
             <Button Text="Save the ingredient" Clicked="OnSaveClicked"  Padding="16" CornerRadius="12"
                     BackgroundColor="#19483B" TextColor="#FFFFFF" FontAttributes="Bold" />
             <Button Text="Cancel" Clicked="OnCancelClicked"  BackgroundColor="Transparent" TextColor="#668071" />

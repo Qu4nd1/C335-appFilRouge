@@ -1,4 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Author      : Kentin Fankhauser
+    Date        : 04.11.2026
+    Description : Home page displaying the ingredient library (search, counter, list with swipe Edit / Delete)
+-->
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -6,14 +11,16 @@
     xmlns:conv="clr-namespace:appFilRouge.Converters"
     x:Class="appFilRouge.MainPage"
     BackgroundColor="#FBFAF6">
-    
+
+    <!-- Converter giving each ingredient badge a color based on its name -->
     <ContentPage.Resources>
         <conv:NameToColorConverter x:Key="NameToColor" />
     </ContentPage.Resources>
-    
+
     <Grid RowDefinitions="*">
         <ScrollView>
             <VerticalStackLayout Padding="24,28" Spacing="18">
+                <!-- Header: page title and "+" button to add an ingredient -->
                 <Grid ColumnDefinitions="*,Auto">
                     <VerticalStackLayout Spacing="2">
                         <Label Text="MY LIBRARY" FontSize="11" FontAttributes="Bold" TextColor="#668071" CharacterSpacing="1.5" />
@@ -23,10 +30,12 @@
                             CornerRadius="24" BackgroundColor="#DDECAA" TextColor="#183D33" HorizontalOptions="Center" VerticalOptions="Center"/>
                 </Grid>
 
+                <!-- Filters the list on each key press (OnTextChanged) -->
                 <SearchBar x:Name="MainSearchBar" TextChanged="OnTextChanged"  Placeholder="Search an ingredient" BackgroundColor="#FFFFFF"
                            TextColor="#183D33" PlaceholderColor="#89908C" />
 
                 <Grid ColumnDefinitions="*,Auto">
+                    <!-- CountLabel is filled by UpdateIngredientCount in the code-behind -->
                     <Label Text="MY INGREDIENTS" FontSize="11" FontAttributes="Bold" TextColor="#668071" />
                     <Label Grid.Column="1" x:Name="CountLabel" FontSize="11" FontAttributes="Bold" TextColor="#183D33" />
                 </Grid>
@@ -35,10 +44,13 @@
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="16" />
                     </Border.StrokeShape>
+                    <!-- ItemsSource is set in the code-behind (_ingredients) -->
                     <CollectionView x:Name="IngredientsList">
                         <CollectionView.ItemTemplate>
                             <DataTemplate x:DataType="models:Ingredient">
                                 <SwipeView>
+                                    <!-- Actions revealed by swiping the row to the left.
+                                         CommandParameter="{Binding .}" sends the ingredient of the row to the Tapped handler -->
                                     <SwipeView.RightItems>
                                         <SwipeItems Mode="Reveal" SwipeBehaviorOnInvoked="Close">
                                             <SwipeItemView WidthRequest="80">
@@ -86,9 +98,11 @@
                                             </SwipeItemView>
                                         </SwipeItems>
                                     </SwipeView.RightItems>
+                                    <!-- End swipe actions -->
                                     <Grid RowDefinitions="Auto,1" BackgroundColor="#FFFFFF">
                                         <!-- the row -->
                                         <Grid Padding="0,10" ColumnDefinitions="48,*,Auto">
+                                            <!-- Round badge with the initials -->
                                             <Border WidthRequest="38" HeightRequest="38"
                                                 HorizontalOptions="Start" VerticalOptions="Center"
                                                 BackgroundColor="{Binding Name, Converter={StaticResource NameToColor}}"
