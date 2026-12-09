@@ -2,23 +2,17 @@
 
 &#x09;- Started the creation of the pages (static) from the storyboard
 
-
-
 ##### 13/11/2026
 
 &#x09;- Finished the creation of every page (.xaml \& .xaml.css)
 
 &#x09;- Started the creation of the content on the main page (list of ingredients)
 
-
-
 ##### 18/11/2026
 
 &#x09;- Set up Shell navigation with tabs (Ingredients, Meals, Daily) and registered the NewIngredient route.
 
 &#x09;- Continued the visual for the ingredient page
-
-
 
 ##### 20/11/2026
 
@@ -30,47 +24,54 @@
 
 &#x09;- Built the ingredients list: ViewModel, search filter, CollectionView, color badges via a converter.
 
-
-
 ##### 27/11/2026
 
-&#x20;       - Added swipe actions (Edit / Delete) on each row of the ingredients list, with edit.png and delete.png icons.
+&#x20; - Added swipe actions (Edit / Delete) on each row of the ingredients list, with edit.png and delete.png icons.
 
-&#x20;       - Implemented the delete feature: confirmation alert, then a refusal message listing the meals if the ingredient is used in one.
+&#x20; - Implemented the delete feature: confirmation alert, then a refusal message listing the meals if the ingredient is used in one.
 
-&#x20;       - Wired the Edit and Delete swipe buttons to commands in IngredientsViewModel. Edit only showed a placeholder alert at this point.
+&#x20; - Wired the Edit and Delete swipe buttons to commands in IngredientsViewModel. Edit only showed a placeholder alert at this point.
 
-&#x20;       - Removed the unused DeleteIngredient page.
-
-
+&#x20; - Removed the unused DeleteIngredient page.
 
 ##### 02/12/2026
 
-&#x20;       - Reused the NewIngredient page for editing: Edit now navigates to it and passes the selected ingredient (IQueryAttributable).
+&#x20; - Reused the NewIngredient page for editing: Edit now navigates to it and passes the selected ingredient (IQueryAttributable).
 
-&#x20;       - The form fills in with the ingredient's values, and Save updates the existing ingredient instead of creating a new one.
+&#x20; - The form fills in with the ingredient's values, and Save updates the existing ingredient instead of creating a new one.
 
-&#x20;       - Made the page title dynamic ("New Ingredient" / "Edit Ingredient").
+&#x20; - Made the page title dynamic ("New Ingredient" / "Edit Ingredient").
 
-&#x20;       - Changed Ingredient to use observable properties so the list refreshes after an edit, and made Initials safe for short or empty names.
+&#x20; - Changed Ingredient to use observable properties so the list refreshes after an edit, and made Initials safe for short or empty names.
 
 ##### 04/12/2026
 
-&#x20;        - Started moving the ViewModel logic into the pages' code-behind.
+&#x20; - Started moving the ViewModel logic into the pages' code-behind.
 
-&#x20;        - MainPage: replaced bindings and commands with x:Name and event handlers (add button, search bar, edit/delete swipe items). Moved loading, the search filter, the ingredient count and the delete logic into MainPage.xaml.cs, then removed IngredientsViewModel.
+&#x20; - MainPage: replaced bindings and commands with x:Name and event handlers (add button, search bar, edit/delete swipe items). Moved loading, the search filter, the ingredient count and the delete logic into MainPage.xaml.cs, then removed IngredientsViewModel.
 
-&#x20;        - NewIngredient: replaced bindings with x:Name and Clicked handlers. Moved the save and validation logic into OnSaveClicked, reading the Entry fields with null safety.
+&#x20; - NewIngredient: replaced bindings with x:Name and Clicked handlers. Moved the save and validation logic into OnSaveClicked, reading the Entry fields with null safety.
 
-&#x20;        - Implemented IQueryAttributable on the NewIngredient page for edit mode.
+&#x20; - Implemented IQueryAttributable on the NewIngredient page for edit mode.
 
 ##### 05/12/2026
 
-&#x20;        - Finished the refactor: removed NewIngredientViewModel and its registration in MauiProgram.
+&#x20; - Finished the refactor: removed NewIngredientViewModel and its registration in MauiProgram.
 
-&#x20;        - Fixed the page header not switching to edit mode. The title and header labels now update once the ingredient is loaded.
+&#x20; - Fixed the page header not switching to edit mode. The title and header labels now update once the ingredient is loaded.
 
-&#x20;        - Added a global.json to pin the .NET SDK version, because Visual Studio 2026 at home and Visual Studio 2022 at school were using different versions.
+&#x20; - Added a global.json to pin the .NET SDK version, because Visual Studio 2026 at home and Visual Studio 2022 at school were using different versions.
 
-&#x20;        - Fixed the Git repository after a PC crash and corrected the author email on my last commits.
+&#x20; - Fixed the Git repository after a PC crash and corrected the author email on my last commits.
 
+##### 09/12/2026
+
+&#x20; - Planned the meals feature from the CDC: Meals list, NewMeal form reused for editing, then DetailMeal.
+
+&#x20; - Started the Meals page code-behind: injected IDataService, linked the CollectionView to an ObservableCollection and registered the page in MauiProgram.
+
+&#x20; - Added OnAppearing with a try/catch that shows an alert if the meals can't be loaded.
+
+&#x20; - Added LinkIngredients in JsonDataService: GetMealsAsync now reconnects each MealItem to its Ingredient, so the meal totals are no longer 0.
+
+&#x20; - Tested with a meal added by hand in data.json.
