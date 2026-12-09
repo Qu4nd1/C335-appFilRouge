@@ -166,10 +166,22 @@ namespace appFilRouge.Services
             try
             {
                 var s = await LoadAsync();
+                LinkIngredients(s);
                 return s.Meals.OrderBy(m => m.Name).ToList();
             }
             finally { _lock.Release(); }
         }
 
+        private static void LinkIngredients(Store s)
+        {
+            foreach (var meal in s.Meals)
+            {
+                foreach (var item in meal.Items)
+                {
+                    Ingredient? found = s.Ingredients.FirstOrDefault(i => i.Id == item.IngredientId);
+                    item.Ingredient = found;
+                }
+            }
+        }
     }
 }

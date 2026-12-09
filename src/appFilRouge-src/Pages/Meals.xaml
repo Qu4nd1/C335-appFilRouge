@@ -1,12 +1,70 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="appFilRouge.Meals"
-             Title="Meals">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             xmlns:models="clr-namespace:appFilRouge.Models"
+             x:Class="appFilRouge.Meals">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="24,28" Spacing="18">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="MES COMPOSITIONS" FontSize="11" FontAttributes="Bold" TextColor="#668071" CharacterSpacing="1.5" />
+                        <Label Text="Repas" FontSize="30" FontAttributes="Bold" TextColor="#183D33" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="+" FontSize="24" WidthRequest="48" HeightRequest="48"
+                            CornerRadius="24" BackgroundColor="#F3C7AD" TextColor="#183D33" />
+                </Grid>
+
+                <Border Padding="22" BackgroundColor="#193F35" StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="LE PLUS PROTÉINÉ" FontSize="10" FontAttributes="Bold" TextColor="#DDECAA" CharacterSpacing="1.5" />
+                        <Label Text="Poulet &amp; riz complet" FontSize="23" FontAttributes="Bold" TextColor="#FFFFFF" />
+                        <Grid ColumnDefinitions="*,Auto,*">
+                            <Label Text="508 kcal" FontSize="17" FontAttributes="Bold" TextColor="#FFFFFF" />
+                            <BoxView Grid.Column="1" WidthRequest="1" Color="#668071" />
+                            <Label Grid.Column="2" Text="51,9 g prot." HorizontalTextAlignment="End"
+                                   FontSize="17" FontAttributes="Bold" TextColor="#FFFFFF" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="AUTRES REPAS" FontSize="11" FontAttributes="Bold" TextColor="#668071" />
+                    <Label Grid.Column="1" Text="3" FontSize="11" FontAttributes="Bold" TextColor="#183D33" />
+                </Grid>
+
+                <Border Padding="16" BackgroundColor="#FFFFFF" Stroke="#E7E5DE">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="0">
+                        <CollectionView x:Name="MealsList">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:Meal">
+                                    <Grid Padding="0,12" ColumnDefinitions="44,*,Auto">
+                                        <Label Text="02" FontSize="12" FontAttributes="Bold" TextColor="#D7795F" />
+                                        <VerticalStackLayout Grid.Column="1">
+                                            <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="#183D33" />
+                                            <Label FontSize="12" TextColor="#78827D">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding TotalCalories, StringFormat='{0:0.#} kcal'}" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2" Text="›" FontSize="24" TextColor="#89908C" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

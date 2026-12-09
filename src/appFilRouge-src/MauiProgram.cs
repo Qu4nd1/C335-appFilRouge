@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using appFilRouge.Services;
+using appFilRouge.Models;
 
 namespace appFilRouge
 {
@@ -18,10 +19,13 @@ namespace appFilRouge
 
             builder.Services.AddSingleton<IDataService, JsonDataService>();
 
+            // Main ingredient page
+            builder.Services.AddTransient<MainPage>();
             // New ingredient form
             builder.Services.AddTransient<NewIngredient>();
+            // Main meal page
+            builder.Services.AddTransient<Meals>();
 
-            builder.Services.AddTransient<MainPage>();
             System.Diagnostics.Debug.WriteLine("BOUM" + FileSystem.AppDataDirectory);
 #if DEBUG
             builder.Logging.AddDebug();

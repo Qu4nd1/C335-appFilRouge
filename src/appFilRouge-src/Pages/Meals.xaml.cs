@@ -1,9 +1,47 @@
+using appFilRouge.Models;
+using appFilRouge.Services;
+using System.Collections.ObjectModel;
 namespace appFilRouge;
+
 
 public partial class Meals : ContentPage
 {
-	public Meals()
-	{
-		InitializeComponent();
-	}
+    //Storage service injected by MauiProgram (dependency injection)
+    private readonly IDataService _data;
+
+    private readonly ObservableCollection<Meal> _meals = new();
+
+    /// <summary>
+    /// Creates the page and links the list to the displayed collection
+    /// </summary>
+    /// <param name="data">Data access service used to read and delete meals</param>
+    public Meals(IDataService data)
+    {
+        InitializeComponent();
+        _data = data;
+        MealsList.ItemsSource = _meals;
+    }
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        try
+        {
+            await LoadAsync();
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Erreur de chargement", "Impossible de charger les repas", "OK");
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+        }
+    }
+
+    private async Task LoadAsync()
+    {
+        var meals = await _data.GetMealsAsync();
+        _meals.Clear();
+        foreach (var meal in meals)
+        {
+            _meals.Add(meal);
+        }
+    }
 }
