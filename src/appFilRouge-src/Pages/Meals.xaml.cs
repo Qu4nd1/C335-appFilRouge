@@ -10,7 +10,6 @@ public partial class Meals : ContentPage
     private readonly IDataService _data;
 
     private readonly ObservableCollection<Meal> _meals = new();
-
     /// <summary>
     /// Creates the page and links the list to the displayed collection
     /// </summary>
@@ -39,9 +38,13 @@ public partial class Meals : ContentPage
     {
         var meals = await _data.GetMealsAsync();
         _meals.Clear();
+        int mealPosition = 0;
         foreach (var meal in meals)
         {
+            mealPosition++;
+            meal.Position = mealPosition;
             _meals.Add(meal);
         }
+        MealCount.Text = _meals.Count.ToString();
     }
 }

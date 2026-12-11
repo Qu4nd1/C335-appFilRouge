@@ -12,6 +12,7 @@ namespace appFilRouge.Models
     public class Meal
     {
         public Guid Id { get; set; }
+        [JsonIgnore] public int Position { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
         [JsonIgnore] public double TotalCalories => Items.Sum(i => i.Calories);

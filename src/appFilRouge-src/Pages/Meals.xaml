@@ -34,7 +34,7 @@
 
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="AUTRES REPAS" FontSize="11" FontAttributes="Bold" TextColor="#668071" />
-                    <Label Grid.Column="1" Text="3" FontSize="11" FontAttributes="Bold" TextColor="#183D33" />
+                    <Label Grid.Column="1" x:Name="MealCount" FontSize="11" FontAttributes="Bold" TextColor="#183D33" />
                 </Grid>
 
                 <Border Padding="16" BackgroundColor="#FFFFFF" Stroke="#E7E5DE">
@@ -46,7 +46,7 @@
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="models:Meal">
                                     <Grid Padding="0,12" ColumnDefinitions="44,*,Auto">
-                                        <Label Text="02" FontSize="12" FontAttributes="Bold" TextColor="#D7795F" />
+                                        <Label Text="{Binding Position, StringFormat='{0:00}'}" FontSize="12" FontAttributes="Bold" TextColor="#D7795F" />
                                         <VerticalStackLayout Grid.Column="1">
                                             <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="#183D33" />
                                             <Label FontSize="12" TextColor="#78827D">
