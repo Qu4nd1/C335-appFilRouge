@@ -75,3 +75,15 @@
 &#x20; - Added LinkIngredients in JsonDataService: GetMealsAsync now reconnects each MealItem to its Ingredient, so the meal totals are no longer 0.
 
 &#x20; - Tested with a meal added by hand in data.json.
+
+##### 11/12/2026
+
+&#x20; - Replaced the hardcoded meal rows in Meals.xaml with a CollectionView bound to the meals (name, total calories).
+
+&#x20; - Added a Position property to Meal (not saved in the JSON) to show the meal number, formatted on two digits ("01").
+
+&#x20; - Added the "most protein" card (manual max search with a guard clause when there are no meals) and the meal counter on the Meals page.
+
+&#x20; - Built the NewMeal form layout: meal name, CollectionView of the meal's ingredients (quantity in grams and remove button), live total and save button.
+
+&#x20; - Loaded the ingredient list in OnAppearing (with error handling) and created the Add, Remove and Save handlers.
