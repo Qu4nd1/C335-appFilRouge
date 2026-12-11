@@ -29,7 +29,7 @@ public partial class Meals : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert("Erreur de chargement", "Impossible de charger les repas", "OK");
+            await DisplayAlert("Loading Error", "Impossible to load the meals", "OK");
             System.Diagnostics.Debug.WriteLine(ex.Message);
         }
     }

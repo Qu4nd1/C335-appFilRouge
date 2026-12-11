@@ -8,6 +8,8 @@
 
             Routing.RegisterRoute("MainPage", typeof(MainPage));
             Routing.RegisterRoute("NewIngredient", typeof(NewIngredient));
+            Routing.RegisterRoute("Meals", typeof(Meals));
+            Routing.RegisterRoute("NewMeal", typeof(NewMeal));
         }
     }
 }

@@ -1,12 +1,68 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="appFilRouge.NewMeal"
-             Title="NewMeal">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:appFilRouge.Models"
+    x:Class="appFilRouge.NewMeal"
+    BackgroundColor="#FBFAF6">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,28" Spacing="18">
+            <!-- Header texts are set in the code-behind (ApplyPageVersion): they change in edit mode -->
+            <VerticalStackLayout Spacing="4">
+                <Label x:Name="HeaderLabel" FontSize="11" FontAttributes="Bold" TextColor="#668071" CharacterSpacing="1.5" />
+                <Label x:Name="SubtitleLabel" FontSize="29" FontAttributes="Bold" TextColor="#183D33" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="7">
+                <Label Text="Meal name" FontAttributes="Bold" TextColor="#315246" />
+                <Border Padding="14,6" BackgroundColor="#FFFFFF" Stroke="#D9DDD6">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Entry x:Name="MealName" Placeholder="Chicken Rice" TextColor="#183D33" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Label Text="MEAL INGREDIENTS" FontSize="11" FontAttributes="Bold"
+                   TextColor="#668071" CharacterSpacing="1.2" />
+            <Border Padding="16" BackgroundColor="#FFFFFF" Stroke="#E7E5DE">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <CollectionView x:Name="MealItemsList">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:MealItem">
+                            <Grid ColumnDefinitions="*,90,Auto,36" ColumnSpacing="6">
+                                <Label Text="{Binding Ingredient.Name}" FontAttributes="Bold" TextColor="#183D33" VerticalOptions="Center" />
+                                <Entry Grid.Column="1" Text="{Binding QuantityInGrams}" Keyboard="Numeric" HorizontalTextAlignment="Center" BackgroundColor="#F7F4ED" />
+                                <Label Grid.Column="2" Text="g" FontSize="13" TextColor="#78827D" VerticalOptions="Center" />
+                                <Button Grid.Column="3" Text="−" Clicked="RemoveButtonClicked" Padding="0" BackgroundColor="Transparent" TextColor="#C95F4A" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+
+            <Button Text="+  Add an ingredient" Clicked="AddButtonClicked" CornerRadius="12"
+                    BackgroundColor="#EEF4D7" TextColor="#315246" FontAttributes="Bold" />
+
+            <Border Padding="18" BackgroundColor="#FAE7DC" StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout>
+                        <Label Text="TOTAL LIVE" FontSize="10" FontAttributes="Bold" TextColor="#668071" />
+                        <Label x:Name="TotalCaloriesLabel" FontSize="25" FontAttributes="Bold" TextColor="#183D33" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1" x:Name="TotalProteinsLabel" VerticalOptions="End"
+                           FontAttributes="Bold" TextColor="#183D33" />
+                </Grid>
+            </Border>
+
+            <Button Text="Save the meal" Clicked="SaveButtonClicked" Padding="16" CornerRadius="12"
+                    BackgroundColor="#19483B" TextColor="#FFFFFF" FontAttributes="Bold" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
