@@ -39,12 +39,33 @@ public partial class Meals : ContentPage
         var meals = await _data.GetMealsAsync();
         _meals.Clear();
         int mealPosition = 0;
-        foreach (var meal in meals)
+        foreach (Meal meal in meals)
         {
             mealPosition++;
             meal.Position = mealPosition;
             _meals.Add(meal);
         }
         MealCount.Text = _meals.Count.ToString();
+        UpdateTopMeal();
+    }
+    private void UpdateTopMeal()
+    {
+
+        if (_meals.Count == 0)
+        {
+            TopMealCard.IsVisible = false;
+            return;
+        }
+
+        TopMealCard.IsVisible = true;
+        Meal topMeal = _meals[0];
+        foreach (Meal meal in _meals)
+        {
+            if (meal.TotalProteins > topMeal.TotalProteins)
+                topMeal = meal;
+        }
+        TopMealName.Text = topMeal.Name;
+        TopMealCalories.Text = $"{topMeal.TotalCalories:0.#} kcal";
+        TopMealProteins.Text = $"{topMeal.TotalProteins:0.#} g prot.";  
     }
 }

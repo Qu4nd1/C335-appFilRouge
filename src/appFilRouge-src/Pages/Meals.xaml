@@ -16,17 +16,17 @@
                             CornerRadius="24" BackgroundColor="#F3C7AD" TextColor="#183D33" />
                 </Grid>
 
-                <Border Padding="22" BackgroundColor="#193F35" StrokeThickness="0">
+                <Border x:Name="TopMealCard" Padding="22" BackgroundColor="#193F35" StrokeThickness="0">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="20" />
                     </Border.StrokeShape>
                     <VerticalStackLayout Spacing="12">
-                        <Label Text="LE PLUS PROTÉINÉ" FontSize="10" FontAttributes="Bold" TextColor="#DDECAA" CharacterSpacing="1.5" />
-                        <Label Text="Poulet &amp; riz complet" FontSize="23" FontAttributes="Bold" TextColor="#FFFFFF" />
+                        <Label Text="THE HIGHEST IN PROTEIN" FontSize="10" FontAttributes="Bold" TextColor="#DDECAA" CharacterSpacing="1.5" />
+                        <Label x:Name="TopMealName" FontSize="23" FontAttributes="Bold" TextColor="#FFFFFF" />
                         <Grid ColumnDefinitions="*,Auto,*">
-                            <Label Text="508 kcal" FontSize="17" FontAttributes="Bold" TextColor="#FFFFFF" />
+                            <Label x:Name="TopMealCalories" FontSize="17" FontAttributes="Bold" TextColor="#FFFFFF" />
                             <BoxView Grid.Column="1" WidthRequest="1" Color="#668071" />
-                            <Label Grid.Column="2" Text="51,9 g prot." HorizontalTextAlignment="End"
+                            <Label x:Name="TopMealProteins" Grid.Column="2" HorizontalTextAlignment="End"
                                    FontSize="17" FontAttributes="Bold" TextColor="#FFFFFF" />
                         </Grid>
                     </VerticalStackLayout>
