@@ -68,4 +68,11 @@ public partial class Meals : ContentPage
         TopMealCalories.Text = $"{topMeal.TotalCalories:0.#} kcal";
         TopMealProteins.Text = $"{topMeal.TotalProteins:0.#} g prot.";  
     }
+    /// <summary>
+    /// Opens the form in creation mode ("+" button)
+    /// </summary>
+    private async void AddButtonClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(NewMeal));
+    }
 }

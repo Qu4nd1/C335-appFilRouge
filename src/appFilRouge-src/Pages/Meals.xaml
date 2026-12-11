@@ -12,7 +12,7 @@
                         <Label Text="MES COMPOSITIONS" FontSize="11" FontAttributes="Bold" TextColor="#668071" CharacterSpacing="1.5" />
                         <Label Text="Repas" FontSize="30" FontAttributes="Bold" TextColor="#183D33" />
                     </VerticalStackLayout>
-                    <Button Grid.Column="1" Text="+" FontSize="24" WidthRequest="48" HeightRequest="48"
+                    <Button Clicked="AddButtonClicked"  Grid.Column="1" Text="+" FontSize="24" WidthRequest="48" HeightRequest="48"
                             CornerRadius="24" BackgroundColor="#F3C7AD" TextColor="#183D33" />
                 </Grid>
 
