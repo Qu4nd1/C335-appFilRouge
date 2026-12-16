@@ -16,6 +16,7 @@ public partial class NewMeal : ContentPage
 		InitializeComponent();
         _data = data;
         MealItemsList.ItemsSource = _mealItems;
+        UpdateTotal();
         ApplyPageVersion();
 	}
     private void ApplyPageVersion()
@@ -58,17 +59,71 @@ public partial class NewMeal : ContentPage
     private void RemoveButtonClicked(object sender, EventArgs e)
     {
 
+        UpdateTotal();
     }
     private async void AddButtonClicked(object sender, EventArgs e)
     {
+        // check if ingredients contains smth
+        if (_ingredients.Count == 0)
+        {
+            await DisplayAlert("No ingredients yet", "You need at least one ingredient to build a meal. Add one in the Ingredients tab first.", "Ok");
+            return;
+        }
 
+        // build the list of names for the buttons
+        string[] names = _ingredients.Select(i => i.Name).ToArray();
+
+        // show the action sheet and get the chosen name
+        string? chosenName = await DisplayActionSheet("Choose an ingredient", "Cancel", null, names);
+
+        // guard clause: the user cancelled
+        if (chosenName is null || chosenName == "Cancel")
+            return;
+
+        // find the matching Ingredient
+        Ingredient? chosen = _ingredients.FirstOrDefault(i => i.Name == chosenName);
+        if (chosen is null)
+            return;
+
+        // ask for the quantity
+        string? input = await DisplayPromptAsync(
+            "Quantity", $"How many grams of {chosen.Name}?",
+            accept: "Add", cancel: "Cancel",
+            placeholder: "e.g. 150", keyboard: Keyboard.Numeric);
+
+        // guard clause: cancelled
+        if (input is null)
+            return;
+
+        // validate: a number between 1 and 2000
+        if (!double.TryParse(input, out double grams) || grams < 1 || grams > 2000)
+        {
+            await DisplayAlert("Invalid quantity", "Enter a number of grams between 1 and 2000.", "OK");
+            return;
+        }
+
+        // 5. create the item and add it to the list
+        MealItem item = new MealItem
+        {
+            IngredientId = chosen.Id,
+            Ingredient = chosen,
+            QuantityInGrams = grams
+        };
+        _mealItems.Add(item);
+
+        UpdateTotal();
     }
-    private async void UpdateTotal()
+    private void UpdateTotal()
     {
-        
+        double totalProteins = 0;
+        double totalCalories = 0;
         foreach (MealItem item in _mealItems)
         {
-            
+            totalProteins += item.Proteins;
+            totalCalories += item.Calories;
+
         }
+        TotalCaloriesLabel.Text = $"{totalCalories:0.#} kcal";
+        TotalProteinsLabel.Text = $"{totalProteins:0.#} g prot.";
     }
 }
