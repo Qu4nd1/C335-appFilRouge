@@ -58,7 +58,14 @@ public partial class NewMeal : ContentPage
     }
     private void RemoveButtonClicked(object sender, EventArgs e)
     {
+        // gets the MealItem of the tapped row, stops if the sender isn't a button linked to a MealItem
+        if ((sender as Button)?.BindingContext is not MealItem item)
+            return;
 
+        // removing it from the ObservableCollection also removes the row from the CollectionView
+        _mealItems.Remove(item);
+        
+        // recomputes the live total without the removed ingredient
         UpdateTotal();
     }
     private async void AddButtonClicked(object sender, EventArgs e)
