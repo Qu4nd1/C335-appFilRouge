@@ -133,4 +133,17 @@ public partial class NewMeal : ContentPage
         TotalCaloriesLabel.Text = $"{totalCalories:0.#} kcal";
         TotalProteinsLabel.Text = $"{totalProteins:0.#} g prot.";
     }
+
+    private void QuantityTextChanged(object sender, TextChangedEventArgs e)
+    {
+        // gets the MealItem of the row whose quantity changed
+        if ((sender as Entry)?.BindingContext is not MealItem item)
+            return;
+
+        // an empty or invalid text counts as 0 g, so the total matches what the user sees
+        if (!double.TryParse(e.NewTextValue, out _))
+            item.QuantityInGrams = 0;
+
+        UpdateTotal();
+    }
 }
