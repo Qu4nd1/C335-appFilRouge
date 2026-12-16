@@ -1,6 +1,7 @@
 using appFilRouge.Models;
 using appFilRouge.Services;
 using System.Collections.ObjectModel;
+using static Android.Renderscripts.ScriptGroup;
 
 namespace appFilRouge;
 
@@ -54,7 +55,30 @@ public partial class NewMeal : ContentPage
     }
     private async void SaveButtonClicked(object sender, EventArgs e)
     {
+        // removes the spaces before and after the name ("  Lunch " -> "Lunch")
+        string mealName = (MealName.Text ?? "").Trim();
+        if (mealName.Length < 2)
+        {
+            await DisplayAlert("Invalid input", "Name must have at least 2 characters.", "OK");
+            return;
+        }
 
+        // check for number of ingredients selected for the meal
+        if (_mealItems.Count == 0)
+        {
+            await DisplayAlert("Invalid input", "Meal has to have at least 1 ingredient", "OK");
+            return;
+        }
+
+        // validate: a number between 1 and 2000
+        foreach (MealItem item in _mealItems)
+        {
+            if (!double.TryParse(item.QuantityInGrams, out double grams) || grams < 1 || grams > 2000)
+            {
+                await DisplayAlert("Invalid quantity", "Enter a number of grams between 1 and 2000.", "OK");
+                return;
+            }
+        }
     }
     private void RemoveButtonClicked(object sender, EventArgs e)
     {
