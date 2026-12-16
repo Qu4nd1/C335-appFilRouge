@@ -87,3 +87,13 @@
 &#x20; - Built the NewMeal form layout: meal name, CollectionView of the meal's ingredients (quantity in grams and remove button), live total and save button.
 
 &#x20; - Loaded the ingredient list in OnAppearing (with error handling) and created the Add, Remove and Save handlers.
+
+##### 16/12/2026
+
+&#x20; - Added UpdateTotal on the NewMeal page: the calories and proteins of the meal are recomputed after each change.
+
+&#x20; - Implemented adding an ingredient to a meal: choice in an action sheet, quantity prompt, validation (1 to 2000 g) and guard clauses for each cancel case.
+
+&#x20; - Implemented the remove button on each ingredient row of the meal form (the row's MealItem is read from the button's BindingContext).
+
+&#x20; - Updated the total live when a quantity is changed (TextChanged); an empty or invalid quantity counts as 0 g so the total matches the screen.
