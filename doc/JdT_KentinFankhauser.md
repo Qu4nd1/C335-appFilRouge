@@ -101,3 +101,17 @@
 ##### 18/12/2026
 
 &#x20; - Finished the save of a new meal: validation of the name (2 to 50 characters), of at least one ingredient and of each quantity (1 to 2000 g), then saving with error handling.
+
+&#x20  - Improved the Meals list layout: separator line between meals and vertically centered position, name and arrow.
+
+&#x20; - Added the swipe Edit and Delete buttons on the meals list.
+
+&#x20; - Added the edit mode of the NewMeal page (pre-filled form through ApplyQueryAttributes).
+
+&#x20; - Updated the save of a meal to replace the edited meal instead of creating a new one.
+
+&#x20; - Made the Meal model observable so the meal list refreshes after an edit.
+
+&#x20; - Added the deletion of a meal with a confirmation popup.
+
+&#x20; - Started the DetailMeal page (route, navigation from the meals list and static layout).
