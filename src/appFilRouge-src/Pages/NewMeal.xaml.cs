@@ -1,25 +1,45 @@
+﻿///ETML
+///Author      : Kentin Fankhauser
+///Date        : 20.11.2026
+///Description : Code-behind of the meal form: choice of the ingredients and their quantity,
+///              live total of calories and proteins, validation and saving of the meal
+
 using appFilRouge.Models;
 using appFilRouge.Services;
 using System.Collections.ObjectModel;
-using static Android.Renderscripts.ScriptGroup;
 
 namespace appFilRouge;
 
+/// <summary>
+/// Form used to create a meal: the user gives a name, adds ingredients with a quantity
+/// in grams, sees the total update live, then saves the meal.
+/// </summary>
 public partial class NewMeal : ContentPage
 {
     private Meal? _editing; // null = creating, not null = editing
+    //Every ingredient of the library, used to build the choice list (not displayed directly)
     private List<Ingredient> _ingredients = new();
+    //Ingredients of the meal being built. ObservableCollection notifies the CollectionView
+    //on each Add/Remove, so the rows on screen follow the list.
     private readonly ObservableCollection<MealItem> _mealItems = new();
     //Storage service injected by MauiProgram (dependency injection)
     private readonly IDataService _data;
+    /// <summary>
+    /// Creates the page, links the ingredient list to the displayed collection
+    /// and shows an empty total
+    /// </summary>
+    /// <param name="data">Data access service used to read the ingredients and save the meal</param>
     public NewMeal(IDataService data)
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         _data = data;
         MealItemsList.ItemsSource = _mealItems;
         UpdateTotal();
         ApplyPageVersion();
-	}
+    }
+    /// <summary>
+    /// Sets the page title and header texts for creation or edition mode
+    /// </summary>
     private void ApplyPageVersion()
     {
         if (_editing is null)
@@ -36,13 +56,20 @@ public partial class NewMeal : ContentPage
 
         }
     }
+    /// <summary>
+    /// Reads every ingredient from storage, to offer them in the choice list
+    /// </summary>
     private async Task LoadAsync()
     {
         _ingredients = await _data.GetIngredientsAsync();
     }
+    /// <summary>
+    /// Loads the ingredients each time the page is shown
+    /// </summary>
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        //async void: an error is caught here to show a message instead of closing the app
         try
         {
             await LoadAsync();
@@ -53,9 +80,13 @@ public partial class NewMeal : ContentPage
             System.Diagnostics.Debug.WriteLine(ex.Message);
         }
     }
+    /// <summary>
+    /// Checks the form (name, at least one ingredient, quantities), then saves the meal
+    /// and goes back to the meal list
+    /// </summary>
     private async void SaveButtonClicked(object sender, EventArgs e)
     {
-        // removes the spaces before and after the name ("  Lunch " -> "Lunch")
+        //Removes the spaces before and after the name ("  Lunch " -> "Lunch")
         string mealName = (MealName.Text ?? "").Trim();
         if (mealName.Length < 2 || mealName.Length > 50)
         {
@@ -63,14 +94,14 @@ public partial class NewMeal : ContentPage
             return;
         }
 
-        // check for number of ingredients selected for the meal
+        //A meal needs at least one ingredient
         if (_mealItems.Count == 0)
         {
             await DisplayAlert("Invalid input", "Meal has to have at least 1 ingredient", "OK");
             return;
         }
 
-        // every quantity must be between 1 and 2000 g (an empty field was set to 0 by QuantityTextChanged)
+        //Every quantity must be between 1 and 2000 g (an empty field was set to 0 by QuantityTextChanged)
         foreach (MealItem item in _mealItems)
         {
             if (item.QuantityInGrams < 1 || item.QuantityInGrams > 2000)
@@ -79,73 +110,95 @@ public partial class NewMeal : ContentPage
                 return;
             }
         }
-        
-        // creates the meal with the cleaned name
+
+        //Creates the meal with the cleaned name (the constructor gives it its Id)
         Meal meal = new Meal { Name = mealName };
 
-        // links each item to the meal, then adds it to the meal
+        //Links each item to the meal, then adds it to the meal
         foreach (MealItem item in _mealItems)
         {
             item.MealId = meal.Id;
             meal.Items.Add(item);
         }
-        await _data.SaveMealAsync(meal);
-        await Shell.Current.GoToAsync("..");
+
+        //Saves the meal, then goes back to the list.
+        //async void: an error here would close the app, so it is caught and shown to the user
+        try
+        {
+            await _data.SaveMealAsync(meal);
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Save error", "Impossible to save the meal", "OK");
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+        }
     }
+    /// <summary>
+    /// Removes an ingredient row from the meal form ("−" button) and updates the total.
+    /// Only the form's list changes: nothing is saved until the meal is saved.
+    /// </summary>
+    /// <param name="sender">The "−" button of the row; its BindingContext is the row's MealItem</param>
+    /// <param name="e">Not used</param>
     private void RemoveButtonClicked(object sender, EventArgs e)
     {
-        // gets the MealItem of the tapped row, stops if the sender isn't a button linked to a MealItem
+        //Gets the MealItem of the tapped row, stops if the sender isn't a button linked to a MealItem
         if ((sender as Button)?.BindingContext is not MealItem item)
             return;
 
-        // removing it from the ObservableCollection also removes the row from the CollectionView
+        //Removing it from the ObservableCollection also removes the row from the CollectionView
         _mealItems.Remove(item);
-        
-        // recomputes the live total without the removed ingredient
+
+        //Recomputes the live total without the removed ingredient
         UpdateTotal();
     }
+    /// <summary>
+    /// Adds an ingredient to the meal: the user chooses it in a list, then gives its
+    /// quantity in grams (1 to 2000). Each cancel or invalid input stops the method.
+    /// </summary>
     private async void AddButtonClicked(object sender, EventArgs e)
     {
-        // check if ingredients contains smth
+        //No ingredient in the library: nothing to choose from
         if (_ingredients.Count == 0)
         {
             await DisplayAlert("No ingredients yet", "You need at least one ingredient to build a meal. Add one in the Ingredients tab first.", "Ok");
             return;
         }
 
-        // build the list of names for the buttons
+        //Builds the list of names for the buttons
         string[] names = _ingredients.Select(i => i.Name).ToArray();
 
-        // show the action sheet and get the chosen name
+        //Shows the action sheet and gets the chosen name
         string? chosenName = await DisplayActionSheet("Choose an ingredient", "Cancel", null, names);
 
-        // guard clause: the user cancelled
+        //Guard clause: the user cancelled (tapped "Cancel" or outside the popup)
         if (chosenName is null || chosenName == "Cancel")
             return;
 
-        // find the matching Ingredient
+        //Finds the Ingredient matching the chosen name
         Ingredient? chosen = _ingredients.FirstOrDefault(i => i.Name == chosenName);
         if (chosen is null)
             return;
 
-        // ask for the quantity
+        //Asks for the quantity with a numeric keyboard
         string? input = await DisplayPromptAsync(
             "Quantity", $"How many grams of {chosen.Name}?",
             accept: "Add", cancel: "Cancel",
             placeholder: "e.g. 150", keyboard: Keyboard.Numeric);
 
-        // guard clause: cancelled
+        //Guard clause: the user cancelled
         if (input is null)
             return;
 
-        // validate: a number between 1 and 2000
+        //Validates the quantity: a number between 1 and 2000
         if (!double.TryParse(input, out double grams) || grams < 1 || grams > 2000)
         {
             await DisplayAlert("Invalid quantity", "Enter a number of grams between 1 and 2000.", "OK");
             return;
         }
 
-        // 5. create the item and add it to the list
+        //Creates the item and adds it to the list. Ingredient is filled too (not only its Id)
+        //so Calories and Proteins can be computed right away for the total
         MealItem item = new MealItem
         {
             IngredientId = chosen.Id,
@@ -156,6 +209,10 @@ public partial class NewMeal : ContentPage
 
         UpdateTotal();
     }
+    /// <summary>
+    /// Adds up the calories and proteins of every ingredient of the meal
+    /// and displays the totals
+    /// </summary>
     private void UpdateTotal()
     {
         double totalProteins = 0;
@@ -170,13 +227,19 @@ public partial class NewMeal : ContentPage
         TotalProteinsLabel.Text = $"{totalProteins:0.#} g prot.";
     }
 
+    /// <summary>
+    /// Updates the total live when a quantity is changed in a row
+    /// </summary>
+    /// <param name="sender">The quantity Entry of the row; its BindingContext is the row's MealItem</param>
+    /// <param name="e">Contains the new text of the Entry</param>
     private void QuantityTextChanged(object sender, TextChangedEventArgs e)
     {
-        // gets the MealItem of the row whose quantity changed
+        //Gets the MealItem of the row whose quantity changed
         if ((sender as Entry)?.BindingContext is not MealItem item)
             return;
 
-        // an empty or invalid text counts as 0 g, so the total matches what the user sees
+        //An empty or invalid text counts as 0 g, so the total matches what the user sees.
+        //The binding cannot do it: it keeps the last valid value when the text is not a number
         if (!double.TryParse(e.NewTextValue, out _))
             item.QuantityInGrams = 0;
 

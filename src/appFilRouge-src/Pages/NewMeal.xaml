@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Author      : Kentin Fankhauser
+    Date        : 20.11.2026
+    Description : Form to create a meal (name, ingredients with their quantity
+                  in grams, live total of calories and proteins)
+-->
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -14,6 +20,7 @@
                 <Label x:Name="SubtitleLabel" FontSize="29" FontAttributes="Bold" TextColor="#183D33" />
             </VerticalStackLayout>
 
+            <!-- Meal name (checked in SaveButtonClicked: 2 to 50 characters) -->
             <VerticalStackLayout Spacing="7">
                 <Label Text="Meal name" FontAttributes="Bold" TextColor="#315246" />
                 <Border Padding="14,6" BackgroundColor="#FFFFFF" Stroke="#D9DDD6">
@@ -24,6 +31,8 @@
                 </Border>
             </VerticalStackLayout>
 
+            <!-- Ingredients of the meal. ItemsSource is set in the code-behind (_mealItems):
+                 each row is bound to one MealItem -->
             <Label Text="MEAL INGREDIENTS" FontSize="11" FontAttributes="Bold"
                    TextColor="#668071" CharacterSpacing="1.2" />
             <Border Padding="16" BackgroundColor="#FFFFFF" Stroke="#E7E5DE">
@@ -33,6 +42,9 @@
                 <CollectionView x:Name="MealItemsList">
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="models:MealItem">
+                            <!-- Row: ingredient name, quantity (editable), unit and remove button.
+                                 The quantity binding is TwoWay: typing updates QuantityInGrams,
+                                 TextChanged then recomputes the total -->
                             <Grid ColumnDefinitions="*,90,Auto,36" ColumnSpacing="6">
                                 <Label Text="{Binding Ingredient.Name}" FontAttributes="Bold" TextColor="#183D33" VerticalOptions="Center" />
                                 <Entry Grid.Column="1" Text="{Binding QuantityInGrams}" Keyboard="Numeric" TextChanged="QuantityTextChanged" HorizontalTextAlignment="Center" BackgroundColor="#F7F4ED" />
@@ -44,9 +56,11 @@
                 </CollectionView>
             </Border>
 
+            <!-- Opens the ingredient choice, then asks for the quantity (AddButtonClicked) -->
             <Button Text="+  Add an ingredient" Clicked="AddButtonClicked" CornerRadius="12"
                     BackgroundColor="#EEF4D7" TextColor="#315246" FontAttributes="Bold" />
 
+            <!-- Live total, updated by UpdateTotal after each change of the ingredients -->
             <Border Padding="18" BackgroundColor="#FAE7DC" StrokeThickness="0">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
@@ -61,6 +75,7 @@
                 </Grid>
             </Border>
 
+            <!-- Validates the form, then saves the meal (SaveButtonClicked) -->
             <Button Text="Save the meal" Clicked="SaveButtonClicked" Padding="16" CornerRadius="12"
                     BackgroundColor="#19483B" TextColor="#FFFFFF" FontAttributes="Bold" />
         </VerticalStackLayout>

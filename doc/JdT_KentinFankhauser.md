@@ -97,3 +97,7 @@
 &#x20; - Implemented the remove button on each ingredient row of the meal form (the row's MealItem is read from the button's BindingContext).
 
 &#x20; - Updated the total live when a quantity is changed (TextChanged); an empty or invalid quantity counts as 0 g so the total matches the screen.
+
+##### 18/12/2026
+
+&#x20; - Finished the save of a new meal: validation of the name (2 to 50 characters), of at least one ingredient and of each quantity (1 to 2000 g), then saving with error handling.

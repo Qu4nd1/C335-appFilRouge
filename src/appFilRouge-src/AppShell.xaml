@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Author      : Kentin Fankhauser
+    Date        : 04.11.2026
+    Description : Shell of the application: tab bar with the Ingredients, Meals and Daily tabs
+-->
 <Shell
     x:Class="appFilRouge.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -6,8 +11,7 @@
     xmlns:local="clr-namespace:appFilRouge"
     Title="appFilRouge">
 
-    
-
+    <!-- One tab per main part of the app. DataTemplate creates the page only when its tab is opened -->
     <TabBar>
         <Tab Title="Ingredients" Icon="ingredients.png">
             <ShellContent

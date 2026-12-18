@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Author      : Kentin Fankhauser
+    Date        : 20.11.2026
+    Description : Meal list page (highest protein meal card, meal counter,
+                  numbered list of the meals with their calories)
+-->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:appFilRouge.Models"
@@ -8,6 +14,7 @@
     <Grid RowDefinitions="*,Auto">
         <ScrollView>
             <VerticalStackLayout Padding="24,28" Spacing="18">
+                <!-- Header: page title and "+" button that opens the NewMeal form -->
                 <Grid ColumnDefinitions="*,Auto">
                     <VerticalStackLayout Spacing="2">
                         <Label Text="MES COMPOSITIONS" FontSize="11" FontAttributes="Bold" TextColor="#668071" CharacterSpacing="1.5" />
@@ -17,6 +24,8 @@
                             CornerRadius="24" BackgroundColor="#F3C7AD" TextColor="#183D33" />
                 </Grid>
 
+                <!-- Highest protein meal card: filled in the code-behind (UpdateTopMeal),
+                     hidden when there is no meal -->
                 <Border x:Name="TopMealCard" Padding="22" BackgroundColor="#193F35" StrokeThickness="0">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="20" />
@@ -33,6 +42,7 @@
                     </VerticalStackLayout>
                 </Border>
 
+                <!-- Section title and number of meals (MealCount, set in the code-behind) -->
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="AUTRES REPAS" FontSize="11" FontAttributes="Bold" TextColor="#668071" />
                     <Label Grid.Column="1" x:Name="MealCount" FontSize="11" FontAttributes="Bold" TextColor="#183D33" />
@@ -43,10 +53,12 @@
                         <RoundRectangle CornerRadius="16" />
                     </Border.StrokeShape>
                     <VerticalStackLayout Spacing="0">
+                        <!-- ItemsSource is set in the code-behind (_meals). Each row is bound to one Meal -->
                         <CollectionView x:Name="MealsList">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="models:Meal">
                                     <Grid Padding="0,12" ColumnDefinitions="44,*,Auto">
+                                        <!-- Position of the meal, shown on 2 digits ("01") -->
                                         <Label Text="{Binding Position, StringFormat='{0:00}'}" FontSize="12" FontAttributes="Bold" TextColor="#D7795F" />
                                         <VerticalStackLayout Grid.Column="1">
                                             <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="#183D33" />
