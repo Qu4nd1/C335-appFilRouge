@@ -2,11 +2,68 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="appFilRouge.DetailMeal"
-             Title="DetailMeal">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             Title="Détail du repas"
+             BackgroundColor="#FBFAF6">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,28" Spacing="20">
+            <Grid ColumnDefinitions="*,Auto">
+                <Button Text="‹  Repas" HorizontalOptions="Start" Padding="0"
+                        BackgroundColor="Transparent" TextColor="#315246" />
+                <Button Grid.Column="1" Text="Modifier" Padding="0"
+                        BackgroundColor="Transparent" TextColor="#D7795F" FontAttributes="Bold" />
+            </Grid>
+            <VerticalStackLayout Spacing="4">
+                <Label Text="COMPOSITION" FontSize="11" FontAttributes="Bold" TextColor="#668071" CharacterSpacing="1.5" />
+                <Label Text="Poulet-riz" FontSize="31" FontAttributes="Bold" TextColor="#183D33" />
+            </VerticalStackLayout>
+
+            <Border Padding="16" BackgroundColor="#FFFFFF" Stroke="#E7E5DE">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <Grid RowDefinitions="Auto,1,Auto,1,Auto" ColumnDefinitions="2*,*,*,*"
+                      RowSpacing="12" ColumnSpacing="8">
+                    <Label Text="Ingrédient" FontSize="11" FontAttributes="Bold" TextColor="#668071" />
+                    <Label Grid.Column="1" Text="g" FontSize="11" FontAttributes="Bold" TextColor="#668071" />
+                    <Label Grid.Column="2" Text="kcal" FontSize="11" FontAttributes="Bold" TextColor="#668071" />
+                    <Label Grid.Column="3" Text="prot." FontSize="11" FontAttributes="Bold" TextColor="#668071" />
+                    <BoxView Grid.Row="1" Grid.ColumnSpan="4" Color="#EEECE6" />
+                    <Label Grid.Row="2" Text="Poulet" FontAttributes="Bold" TextColor="#183D33" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="150" TextColor="#66736D" />
+                    <Label Grid.Row="2" Grid.Column="2" Text="248" TextColor="#66736D" />
+                    <Label Grid.Row="2" Grid.Column="3" Text="46,5" TextColor="#66736D" />
+                    <BoxView Grid.Row="3" Grid.ColumnSpan="4" Color="#EEECE6" />
+                    <Label Grid.Row="4" Text="Riz cuit" FontAttributes="Bold" TextColor="#183D33" />
+                    <Label Grid.Row="4" Grid.Column="1" Text="200" TextColor="#66736D" />
+                    <Label Grid.Row="4" Grid.Column="2" Text="260" TextColor="#66736D" />
+                    <Label Grid.Row="4" Grid.Column="3" Text="5,4" TextColor="#66736D" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Padding="18" BackgroundColor="#EEF4D7" StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout>
+                        <Label Text="508" FontSize="29" FontAttributes="Bold" TextColor="#183D33" />
+                        <Label Text="calories totales" FontSize="12" TextColor="#668071" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Padding="18" BackgroundColor="#FAE7DC" StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout>
+                        <Label Text="51,9 g" FontSize="29" FontAttributes="Bold" TextColor="#183D33" />
+                        <Label Text="protéines totales" FontSize="12" TextColor="#668071" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Button Text="Supprimer le repas" BackgroundColor="Transparent"
+                    TextColor="#C95F4A" FontAttributes="Bold" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

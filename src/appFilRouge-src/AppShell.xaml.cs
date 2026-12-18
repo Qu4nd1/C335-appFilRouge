@@ -24,6 +24,7 @@ namespace appFilRouge
             //Meal pages: meal list and creation form ("+" button of the Meals page)
             Routing.RegisterRoute("Meals", typeof(Meals));
             Routing.RegisterRoute("NewMeal", typeof(NewMeal));
+            Routing.RegisterRoute("DetailMeal", typeof(DetailMeal));
         }
     }
 }

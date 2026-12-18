@@ -146,4 +146,18 @@ public partial class Meals : ContentPage
             System.Diagnostics.Debug.WriteLine(ex.Message);
         }
     }
+    /// <summary>
+    /// Tapping the meal: opens the detail page 
+    /// </summary>
+    /// <param name="e">Contains the tapped meal (CommandParameter="{Binding .}" in the XAML)</param>
+    private async void OnMealTapped(object sender, TappedEventArgs e)
+    {
+        if (e.Parameter is not Meal meal) return;
+
+        //The "item" key is read by DetailMeal.ApplyQueryAttributes to switch to edit mode
+        await Shell.Current.GoToAsync(nameof(DetailMeal), new ShellNavigationQueryParameters
+            {
+                { "item", meal }
+            });
+    }
 }

@@ -110,12 +110,16 @@
                                             <Grid Padding="0,12" ColumnDefinitions="44,*,Auto">
                                                 <!-- Position of the meal, shown on 2 digits ("01") -->
                                                 <Label Text="{Binding Position, StringFormat='{0:00}'}" VerticalOptions="Center"
-            FontSize="12" FontAttributes="Bold" TextColor="#D7795F" />
+                                                    FontSize="12" FontAttributes="Bold" TextColor="#D7795F" />
                                                 <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
                                                     <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="#183D33" />
                                                     <Label Text="{Binding TotalCalories, StringFormat='{0:0.#} kcal'}" FontSize="12" TextColor="#78827D" />
                                                 </VerticalStackLayout>
                                                 <Label Grid.Column="2" Text="›" FontSize="24" TextColor="#89908C" VerticalOptions="Center" />
+                                                <!-- Tapping the row opens the details of the meal -->
+                                                <Grid.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnMealTapped" CommandParameter="{Binding .}" />
+                                                </Grid.GestureRecognizers>
                                             </Grid>
 
                                             <!-- the separator line -->

@@ -44,7 +44,8 @@ namespace appFilRouge
             builder.Services.AddTransient<Meals>();
             // New meal form
             builder.Services.AddTransient<NewMeal>();
-
+            // Detail meal page
+            builder.Services.AddTransient<DetailMeal>();
             System.Diagnostics.Debug.WriteLine("BOUM" + FileSystem.AppDataDirectory);
 #if DEBUG
             builder.Logging.AddDebug();
