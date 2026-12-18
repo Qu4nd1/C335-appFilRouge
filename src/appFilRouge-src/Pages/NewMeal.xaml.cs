@@ -57,9 +57,9 @@ public partial class NewMeal : ContentPage
     {
         // removes the spaces before and after the name ("  Lunch " -> "Lunch")
         string mealName = (MealName.Text ?? "").Trim();
-        if (mealName.Length < 2)
+        if (mealName.Length < 2 || mealName.Length > 50)
         {
-            await DisplayAlert("Invalid input", "Name must have at least 2 characters.", "OK");
+            await DisplayAlert("Invalid input", "Name must have at least 2 and maximum 50 characters.", "OK");
             return;
         }
 
@@ -70,15 +70,27 @@ public partial class NewMeal : ContentPage
             return;
         }
 
-        // validate: a number between 1 and 2000
+        // every quantity must be between 1 and 2000 g (an empty field was set to 0 by QuantityTextChanged)
         foreach (MealItem item in _mealItems)
         {
-            if (!double.TryParse(item.QuantityInGrams, out double grams) || grams < 1 || grams > 2000)
+            if (item.QuantityInGrams < 1 || item.QuantityInGrams > 2000)
             {
-                await DisplayAlert("Invalid quantity", "Enter a number of grams between 1 and 2000.", "OK");
+                await DisplayAlert("Invalid input", $"The quantity of {item.Ingredient?.Name} must be between 1 and 2000 g.", "OK");
                 return;
             }
         }
+        
+        // creates the meal with the cleaned name
+        Meal meal = new Meal { Name = mealName };
+
+        // links each item to the meal, then adds it to the meal
+        foreach (MealItem item in _mealItems)
+        {
+            item.MealId = meal.Id;
+            meal.Items.Add(item);
+        }
+        await _data.SaveMealAsync(meal);
+        await Shell.Current.GoToAsync("..");
     }
     private void RemoveButtonClicked(object sender, EventArgs e)
     {

@@ -14,7 +14,7 @@ namespace appFilRouge.Models
         public Guid Id { get; set; }
         [JsonIgnore] public int Position { get; set; }
         public string Name { get; set; }
-        public string Description { get; set; }
+        public string Description { get; set; } // Optionnal, not used by the form yet (possible bonus)
         [JsonIgnore] public double TotalCalories => Items.Sum(i => i.Calories);
         [JsonIgnore] public double TotalProteins => Items.Sum(i => i.Proteins);
         public List<MealItem> Items { get; set; } = new();
