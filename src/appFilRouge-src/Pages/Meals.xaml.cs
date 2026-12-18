@@ -129,14 +129,21 @@ public partial class Meals : ContentPage
         //Ask for confirmation before deleting
         bool isConfirmed = await DisplayAlert(
             "Delete",
-            $"Are you sure you want to delete the ingredient: {meal.Name}",
+            $"Are you sure you want to delete the meal: {meal.Name} ?",
             "Yes", "No");
 
         if (!isConfirmed) return;
+        try
+        {
+            await _data.DeleteMealAsync(meal.Id);
 
-        await _data.DeleteMealAsync(meal.Id);
-
-        //Reload from storage so the deleted meal disappears from the list
-        await LoadAsync();
+            //Reload from storage so the deleted meal disappears from the list
+            await LoadAsync();
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Delete error", "Impossible to delete the meal", "OK");
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+        }
     }
 }
