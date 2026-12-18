@@ -48,7 +48,7 @@
                     <Label Grid.Column="1" x:Name="MealCount" FontSize="11" FontAttributes="Bold" TextColor="#183D33" />
                 </Grid>
 
-                <Border Padding="16" BackgroundColor="#FFFFFF" Stroke="#E7E5DE">
+                <Border Padding="16" BackgroundColor="#FFFFFF" Stroke="#E7E5DE" StrokeThickness="1">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="16" />
                     </Border.StrokeShape>
@@ -57,22 +57,71 @@
                         <CollectionView x:Name="MealsList">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="models:Meal">
-                                    <Grid RowDefinitions="Auto,1">
-                                        <!-- the row: position, name with calories, arrow -->
-                                        <Grid Padding="0,12" ColumnDefinitions="44,*,Auto">
-                                            <!-- Position of the meal, shown on 2 digits ("01") -->
-                                            <Label Text="{Binding Position, StringFormat='{0:00}'}" VerticalOptions="Center"
-                                                FontSize="12" FontAttributes="Bold" TextColor="#D7795F" />
-                                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                                                <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="#183D33" />
-                                                <Label Text="{Binding TotalCalories, StringFormat='{0:0.#} kcal'}" FontSize="12" TextColor="#78827D" />
-                                            </VerticalStackLayout>
-                                            <Label Grid.Column="2" Text="›" FontSize="24" TextColor="#89908C" VerticalOptions="Center" />
-                                        </Grid>
+                                    <SwipeView>
+                                        <SwipeView.RightItems>
+                                            <SwipeItems Mode="Reveal" SwipeBehaviorOnInvoked="Close">
+                                                <SwipeItemView WidthRequest="80">
+                                                    <Grid BackgroundColor="LightGreen">
+                                                        <VerticalStackLayout Spacing="4"
+                                                            HorizontalOptions="Center"
+                                                            VerticalOptions="Center">
+                                                            <Image Source="edit.png"
+                                                                WidthRequest="24" HeightRequest="24"
+                                                                HorizontalOptions="Center" />
+                                                            <Label Text="Edit"
+                                                                HorizontalOptions="Center"
+                                                                FontSize="12"
+                                                                FontAttributes="Bold"
+                                                                TextColor="#183D33" />
+                                                        </VerticalStackLayout>
+                                                        <Grid.GestureRecognizers>
+                                                            <TapGestureRecognizer
+                                                                Tapped="OnEditTapped"
+                                                                CommandParameter="{Binding .}" />
+                                                        </Grid.GestureRecognizers>
+                                                    </Grid>
+                                                </SwipeItemView>
 
-                                        <!-- the separator line -->
-                                        <BoxView Grid.Row="1" HeightRequest="1" Color="#EEECE6" />
-                                    </Grid>
+                                                <SwipeItemView WidthRequest="80">
+                                                    <Grid BackgroundColor="PeachPuff">
+                                                        <VerticalStackLayout Spacing="4"
+                                                            HorizontalOptions="Center"
+                                                            VerticalOptions="Center">
+                                                            <Image Source="delete.png"
+                                                                WidthRequest="24" HeightRequest="24"
+                                                                HorizontalOptions="Center" />
+                                                            <Label Text="Delete"
+                                                                HorizontalOptions="Center"
+                                                                FontSize="12"
+                                                                FontAttributes="Bold"
+                                                                TextColor="#183D33" />
+                                                        </VerticalStackLayout>
+                                                        <Grid.GestureRecognizers>
+                                                            <TapGestureRecognizer
+                                                                Tapped="OnDeleteTapped"
+                                                                CommandParameter="{Binding .}" />
+                                                        </Grid.GestureRecognizers>
+                                                    </Grid>
+                                                </SwipeItemView>
+                                            </SwipeItems>
+                                        </SwipeView.RightItems>
+                                        <Grid RowDefinitions="Auto,1" BackgroundColor="#FFFFFF">
+                                            <!-- the row: position, name with calories, arrow -->
+                                            <Grid Padding="0,12" ColumnDefinitions="44,*,Auto">
+                                                <!-- Position of the meal, shown on 2 digits ("01") -->
+                                                <Label Text="{Binding Position, StringFormat='{0:00}'}" VerticalOptions="Center"
+            FontSize="12" FontAttributes="Bold" TextColor="#D7795F" />
+                                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                                    <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="#183D33" />
+                                                    <Label Text="{Binding TotalCalories, StringFormat='{0:0.#} kcal'}" FontSize="12" TextColor="#78827D" />
+                                                </VerticalStackLayout>
+                                                <Label Grid.Column="2" Text="›" FontSize="24" TextColor="#89908C" VerticalOptions="Center" />
+                                            </Grid>
+
+                                            <!-- the separator line -->
+                                            <BoxView Grid.Row="1" HeightRequest="1" Color="#EEECE6" />
+                                        </Grid>
+                                    </SwipeView>
                                 </DataTemplate>
                             </CollectionView.ItemTemplate>
                         </CollectionView>

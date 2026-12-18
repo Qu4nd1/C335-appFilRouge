@@ -1,8 +1,8 @@
-﻿///ETML
-///Author      : Kentin Fankhauser
-///Date        : 20.11.2026
-///Description : Code-behind of the meal form: choice of the ingredients and their quantity,
-///              live total of calories and proteins, validation and saving of the meal
+﻿//ETML
+//Author      : Kentin Fankhauser
+//Date        : 20.11.2026
+//Description : Code-behind of the meal form: choice of the ingredients and their quantity,
+//              live total of calories and proteins, validation and saving of the meal
 
 using appFilRouge.Models;
 using appFilRouge.Services;
@@ -11,10 +11,10 @@ using System.Collections.ObjectModel;
 namespace appFilRouge;
 
 /// <summary>
-/// Form used to create a meal: the user gives a name, adds ingredients with a quantity
+/// Form used to create or edit a meal: the user gives a name, adds ingredients with a quantity
 /// in grams, sees the total update live, then saves the meal.
 /// </summary>
-public partial class NewMeal : ContentPage
+public partial class NewMeal : ContentPage, IQueryAttributable
 {
     private Meal? _editing; // null = creating, not null = editing
     //Every ingredient of the library, used to build the choice list (not displayed directly)
@@ -35,7 +35,6 @@ public partial class NewMeal : ContentPage
         _data = data;
         MealItemsList.ItemsSource = _mealItems;
         UpdateTotal();
-        ApplyPageVersion();
     }
     /// <summary>
     /// Sets the page title and header texts for creation or edition mode
@@ -81,7 +80,7 @@ public partial class NewMeal : ContentPage
         }
     }
     /// <summary>
-    /// Checks the form (name, at least one ingredient, quantities), then saves the meal
+    /// Checks the form (name, at least one ingredient, quantities), then creates or edits the meal
     /// and goes back to the meal list
     /// </summary>
     private async void SaveButtonClicked(object sender, EventArgs e)
@@ -110,22 +109,38 @@ public partial class NewMeal : ContentPage
                 return;
             }
         }
-
-        //Creates the meal with the cleaned name (the constructor gives it its Id)
-        Meal meal = new Meal { Name = mealName };
-
-        //Links each item to the meal, then adds it to the meal
-        foreach (MealItem item in _mealItems)
-        {
-            item.MealId = meal.Id;
-            meal.Items.Add(item);
-        }
-
         //Saves the meal, then goes back to the list.
         //async void: an error here would close the app, so it is caught and shown to the user
         try
         {
-            await _data.SaveMealAsync(meal);
+            //Edit mode reuses the received object: it keeps its Id, so the service updates it
+            //instead of adding a new meal
+            if (_editing is null)
+            {
+                //Creates the meal with the cleaned name (the constructor gives it its Id)
+                Meal meal = new Meal { Name = mealName };
+                //Links each item to the meal, then adds it to the meal
+                foreach (MealItem item in _mealItems)
+                {
+                    item.MealId = meal.Id;
+                    meal.Items.Add(item);
+                }
+                await _data.SaveMealAsync(meal);
+            }
+            else
+            {
+                _editing.Name = mealName;
+                _editing.Items.Clear();
+                //Links each item to the meal, then adds it to the meal
+                foreach (MealItem item in _mealItems)
+                {
+                    item.MealId = _editing.Id;
+                    _editing.Items.Add(item);
+                }
+                //The items changed: tells the meal list to reread the totals
+                _editing.RefreshTotals();
+                await _data.SaveMealAsync(_editing);
+            }
             await Shell.Current.GoToAsync("..");
         }
         catch (Exception ex)
@@ -206,7 +221,6 @@ public partial class NewMeal : ContentPage
             QuantityInGrams = grams
         };
         _mealItems.Add(item);
-
         UpdateTotal();
     }
     /// <summary>
@@ -244,5 +258,31 @@ public partial class NewMeal : ContentPage
             item.QuantityInGrams = 0;
 
         UpdateTotal();
+    }
+
+    /// <summary>
+    /// Called by Shell when the page is opened with navigation parameters (Meals.OnEditTapped).
+    /// Switches to edit mode and pre-fills the fields with the received meal.
+    /// </summary>
+    /// <param name="query">Navigation parameters, the meal is under the "item" key</param>
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (query.TryGetValue("item", out var value) && value is Meal meal)
+        {
+            _editing = meal;
+            MealName.Text = meal.Name;
+            foreach (MealItem item in meal.Items)
+            {
+                MealItem mealItem = new MealItem
+                {
+                    IngredientId = item.IngredientId,
+                    Ingredient = item.Ingredient,
+                    QuantityInGrams = item.QuantityInGrams,
+                };
+                _mealItems.Add(mealItem);
+            }
+            UpdateTotal();
+        }
+        ApplyPageVersion();
     }
 }

@@ -4,27 +4,25 @@
 ///Description : Model of a meal: a name and a list of ingredients with their quantity,
 ///              totals computed from the ingredients
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using CommunityToolkit.Mvvm.ComponentModel;
 using System.Text.Json.Serialization;
-
-
 
 namespace appFilRouge.Models
 {
     /// <summary>
     /// A meal composed of ingredients (MealItem). Totals are computed, not stored:
     /// properties marked [JsonIgnore] are not saved in data.json.
+    /// ObservableObject notifies the screen when a value changes, so the meal list
+    /// refreshes after an edit.
     /// </summary>
-    public class Meal
+    public partial class Meal : ObservableObject
     {
         public Guid Id { get; set; }
         //Number of the meal in the Meals list ("01", "02"...), set when the list is loaded
         [JsonIgnore] public int Position { get; set; }
-        public string Name { get; set; }
+
+        //[ObservableProperty] generates the public property Name that notifies the screen on each change
+        [ObservableProperty] private string name;
         //Optional, not used by the forms yet (possible bonus)
         public string Description { get; set; }
         [JsonIgnore] public double TotalCalories => Items.Sum(i => i.Calories);
@@ -39,6 +37,16 @@ namespace appFilRouge.Models
         {
             Id = Guid.NewGuid();
             CreatedAt = DateTime.UtcNow;
+        }
+
+        /// <summary>
+        /// Notifies the screen that the totals changed. Needed after the items are modified,
+        /// because TotalCalories and TotalProteins are computed and never set directly.
+        /// </summary>
+        public void RefreshTotals()
+        {
+            OnPropertyChanged(nameof(TotalCalories));
+            OnPropertyChanged(nameof(TotalProteins));
         }
     }
 }

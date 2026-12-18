@@ -104,4 +104,39 @@ public partial class Meals : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(NewMeal));
     }
+    /// <summary>
+    /// Swipe "Edit": opens the NewMeal form in edit mode for the swiped meal
+    /// </summary>
+    /// <param name="e">Contains the swiped meal (CommandParameter="{Binding .}" in the XAML)</param>
+    private async void OnEditTapped(object sender, TappedEventArgs e)
+    {
+        if (e.Parameter is not Meal meal) return;
+
+        //The "item" key is read by NewMeal.ApplyQueryAttributes to switch to edit mode
+        await Shell.Current.GoToAsync(nameof(NewMeal), new ShellNavigationQueryParameters
+            {
+                { "item", meal }
+            });
+    }
+    /// <summary>
+    /// Swipe "Delete": deletes the swiped meal after confirmation.
+    /// </summary>
+    /// <param name="e">Contains the swiped meal (CommandParameter="{Binding .}" in the XAML)</param>
+    private async void OnDeleteTapped(object sender, TappedEventArgs e)
+    {
+        if (e.Parameter is not Meal meal) return;
+
+        //Ask for confirmation before deleting
+        bool isConfirmed = await DisplayAlert(
+            "Delete",
+            $"Are you sure you want to delete the ingredient: {meal.Name}",
+            "Yes", "No");
+
+        if (!isConfirmed) return;
+
+        await _data.DeleteMealAsync(meal.Id);
+
+        //Reload from storage so the deleted meal disappears from the list
+        await LoadAsync();
+    }
 }
